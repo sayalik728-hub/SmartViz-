@@ -1,0 +1,11 @@
+order_id,region,category,sales,profit,quantity
+1001,West,Technology,1250,210,4
+1002,East,Furniture,860,95,2
+1003,South,Office Supplies,420,72,8
+1004,North,Technology,1780,340,5
+1005,West,Furniture,690,55,3
+1006,East,Office Supplies,310,38,6
+1007,South,Technology,1450,260,4
+1008,North,Furniture,920,110,2
+1009,West,Office Supplies,540,84,7
+1010,East,Technology,1990,410,6

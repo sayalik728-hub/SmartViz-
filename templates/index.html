@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="SmartViz turns CSV and Excel files into clear, interactive data visualizations.">
+  <title>SmartViz — Data Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
+  <script src="/static/script.js" defer></script>
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <a class="brand" href="/"><span class="brand-mark">S</span><span>smart<span class="brand-light">viz</span><small>DATA STUDIO</small></span></a>
+      <div class="side-label">WORKSPACE</div><div class="nav-item active"><span>▦</span> Overview</div><div class="nav-item muted"><span>◫</span> Data explorer</div>
+      <div class="sidebar-bottom"><div class="status-dot"></div><span>Local workspace</span><div class="version">v2.0</div></div>
+    </aside>
+    <main class="main">
+      <header class="topbar"><div><div class="eyebrow">ANALYTICS WORKSPACE</div><h1>Data overview</h1></div><div class="top-right"><span class="live-dot"></span> Ready to analyze</div></header>
+      <section class="welcome"><div><div class="eyebrow pale">TURN RAW DATA INTO CLARITY</div><h2>Your data, <em>in focus.</em></h2><p>Upload a dataset, explore its structure, and build a visualization in seconds.</p></div><div class="welcome-art" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div></section>
+      <section class="upload-panel panel" id="uploadPanel"><div class="panel-heading"><div><div class="eyebrow">01 / DATA SOURCE</div><h3>Import your dataset</h3><p>Start with a CSV or Excel spreadsheet.</p></div><span class="file-badge">CSV · XLSX · XLS</span></div>
+        <label class="dropzone" id="dropzone" for="fileUpload"><span class="upload-icon">↑</span><strong>Drop your file here, or <u>browse</u></strong><small>Maximum file size: 15 MB</small><input id="fileUpload" type="file" accept=".csv,.xlsx,.xls"></label>
+        <div class="upload-actions"><span id="fileName" class="file-name">No file selected</span><button id="uploadButton" class="button primary" disabled>Upload dataset <span>→</span></button></div><div id="message" class="message" role="status" aria-live="polite"></div>
+      </section>
+      <section id="workspace" class="hidden">
+        <div class="section-heading"><div><div class="eyebrow">02 / DATASET INSIGHTS</div><h3 id="datasetTitle">Dataset overview</h3></div><button id="resetButton" class="button subtle">Remove dataset</button></div>
+        <div class="stats-grid"><article class="stat-card"><span>ROWS</span><strong id="rowCount">—</strong><small>Records loaded</small></article><article class="stat-card"><span>COLUMNS</span><strong id="columnCount">—</strong><small>Fields detected</small></article><article class="stat-card"><span>MISSING VALUES</span><strong id="missingCount">—</strong><small>Cells requiring attention</small></article><article class="stat-card"><span>DUPLICATE ROWS</span><strong id="duplicateCount">—</strong><small>Repeated records</small></article></div>
+        <div class="content-grid"><section class="panel chart-panel"><div class="panel-heading"><div><div class="eyebrow">03 / VISUAL EXPLORER</div><h3>Build a visualization</h3><p>Choose a field and chart style to explore patterns.</p></div></div><div class="chart-controls"><label>DATA COLUMN<select id="columnSelect"></select></label><label>CHART TYPE<select id="chartType"><option value="bar">Bar chart</option><option value="line">Line chart</option><option value="pie">Pie chart</option><option value="histogram">Histogram</option></select></label><button id="generateButton" class="button primary">Generate chart →</button></div><div class="chart-wrap"><canvas id="chartCanvas" aria-label="Dataset visualization"></canvas><div id="chartEmpty" class="chart-empty">Your visualization will appear here.</div></div><div id="chartCaption" class="chart-caption">Upload a dataset to begin exploring.</div></section>
+        <section class="panel summary-panel"><div class="eyebrow">DATA QUALITY</div><h3>Quick profile</h3><div id="profileList" class="profile-list"><p>Upload a dataset to view its profile.</p></div></section></div>
+        <section class="panel preview-panel"><div class="panel-heading"><div><div class="eyebrow">04 / RAW DATA</div><h3>Data preview</h3><p>First eight rows from your uploaded file.</p></div><span class="file-badge">LIVE PREVIEW</span></div><div class="table-scroll"><table id="previewTable"><tbody></tbody></table></div></section>
+      </section>
+      <footer>SMARTVIZ <span>·</span> A lightweight analytics workspace</footer>
+    </main>
+  </div>
+</body></html>
